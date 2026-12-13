@@ -1,259 +1,53 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>M1 and Berowra Waters Cams</title>
-  <style>
-    :root{
-      --bg:#0b0f17;
-      --panel:#111827;
-      --text:#e5e7eb;
-      --muted:#9ca3af;
-      --border:#243244;
-      --accent:#60a5fa;
-      --shadow: 0 10px 30px rgba(0,0,0,0.25);
-      --radius: 14px;
-    }
-
-    *{ box-sizing:border-box; }
-
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background:var(--bg);
-      color:var(--text);
-    }
-
-    header{
-      padding:14px 16px;
-      border-bottom:1px solid var(--border);
-      position:sticky;
-      top:0;
-      background:rgba(11,15,23,0.92);
-      backdrop-filter: blur(6px);
-      z-index:10;
-    }
-
-    h1{
-      margin:0 0 10px 0;
-      font-size:18px;
-      letter-spacing:0.2px;
-    }
-
-    .meta{
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      align-items:center;
-      font-size:13px;
-      color:var(--muted);
-    }
-
-    .pill{
-      padding:7px 12px;
-      border:1px solid var(--border);
-      border-radius:999px;
-      background:rgba(17,24,39,0.75);
-      display:inline-flex;
-      gap:8px;
-      align-items:center;
-      white-space:nowrap;
-    }
-
-    .pill strong{ color:var(--text); }
-
-    button, select{
-      font: inherit;
-      cursor:pointer;
-      padding:7px 12px;
-      border-radius:10px;
-      border:1px solid var(--border);
-      background:var(--panel);
-      color:var(--text);
-      outline:none;
-    }
-
-    button:hover, select:hover{ border-color:var(--accent); }
-
-    button:active{ transform: translateY(1px); }
-
-    .toggle{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:7px 12px;
-      border:1px solid var(--border);
-      border-radius:999px;
-      background:rgba(17,24,39,0.75);
-      user-select:none;
-    }
-
-    .toggle input{ accent-color: var(--accent); }
-
-    main{
-      padding: clamp(12px, 2vw, 22px);
-      max-width: 2200px;
-      margin:0 auto;
-    }
-
-    /* Layout presets */
-    body[data-layout="large"] .grid{ grid-template-columns: 1fr; }
-    body[data-layout="standard"] .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    body[data-layout="dense"] .grid{ grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-    /* Responsive fallbacks */
-    @media (max-width: 980px){
-      body[data-layout="dense"] .grid .img-wrap{ height: min(36vh, 460px); }
-      body[data-layout="standard"] .grid{ grid-template-columns: 1fr; }
-      body[data-layout="dense"] .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px){
-      body[data-layout="dense"] .grid{ grid-template-columns: 1fr; }
-    }
-
-    .grid{
-      display:grid;
-      gap: clamp(12px, 2vw, 18px);
-      align-items:start;
-    }
-
-    .card{
-      border:1px solid var(--border);
-      border-radius:var(--radius);
-      overflow:hidden;
-      background:var(--panel);
-      box-shadow: var(--shadow);
-      display:flex;
-      flex-direction:column;
-      min-height: 200px;
-    }
-
-    .card-header{
-      padding:12px 12px 10px 12px;
-      border-bottom:1px solid var(--border);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-    }
-
-    .card-title{
-      font-weight:700;
-      font-size:14px;
-      line-height:1.2;
-    }
-
-    .card-header a{
-      font-weight:600;
-      font-size:12px;
-      color:var(--accent);
-      text-decoration:none;
-      white-space:nowrap;
-    }
-
-    .img-wrap{
-      position:relative;
-      background:#000;
-      overflow:hidden;
-    }
-
-    /* Image size tuning by layout */
-    body[data-layout="large"] .img-wrap{ height: min(72vh, 980px); }
-    body[data-layout="standard"] .img-wrap{ height: min(48vh, 560px); }
-    body[data-layout="dense"] .img-wrap{ height: min(36vh, 17vw, 390px); }
-
-    /* On small screens, let image define height naturally */
-    @media (max-width: 640px){
-      .img-wrap{ height: auto !important; }
-    }
-
-    img{
-      width:100%;
-      height:100%;
-      object-fit: contain;
-      display:block;
-    }
-
-    @media (max-width: 640px){
-      img{
-        height:auto;
-        object-fit: unset;
-      }
-    }
-
-    .status{
-      position:absolute;
-      bottom:8px;
-      left:8px;
-      background:rgba(0,0,0,0.65);
-      padding:4px 8px;
-      border-radius:8px;
-      font-size:11px;
-      color:#fff;
-    }
-
-    .status.right{
-      left:auto;
-      right:8px;
-      opacity:0.95;
-    }
-
-    .error{
-      padding:14px;
-      color:#fff;
-      font-size:13px;
-      line-height:1.4;
-    }
-
-    .sr-only{
-      position:absolute;
-      width:1px;
-      height:1px;
-      padding:0;
-      margin:-1px;
-      overflow:hidden;
-      clip:rect(0,0,0,0);
-      white-space:nowrap;
-      border:0;
-    }
-  </style>
-</head>
-<body data-layout="dense">
-  <header>
-    <h1>M1 and Berowra Waters Cams</h1>
-    <div class="meta">
-      <div class="pill">Refresh: <strong id="refreshEvery">15s</strong></div>
-      <div class="pill" id="lastRefresh">Last refresh: never</div>
-      <div class="pill" id="nextRefresh">Next refresh: --</div>
-
-      <button id="refreshNow" type="button">Refresh now</button>
-
-      <label class="toggle" for="autoRefresh">
-        <input id="autoRefresh" type="checkbox" checked />
-        <span>Auto refresh</span>
-      </label>
-
-      <label class="pill" for="layoutSelect">
-        <span>Layout</span>
-        <span class="sr-only">Layout selector</span>
-        <select id="layoutSelect">
-          <option value="large">Large</option>
-          <option value="standard">Standard</option>
-          <option value="dense" selected>Dense</option>
-        </select>
-      </label>
-    </div>
-  </header>
-
-  <main>
-    <div class="grid" id="camGrid" aria-live="polite"></div>
-  </main>
-
-  <script>
-    const refreshMs = 15000;
-
-    const cams = [
+<html lang="en-AU"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M1 &amp; Berowra Waters | Traffic cameras</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;background:#060a0e;color:#f4f8fc;font:14px system-ui,sans-serif;display:flex;flex-direction:column;color-scheme:dark}
+header,footer,form{display:flex;align-items:center;gap:12px}
+header,footer{padding:6px 10px;background:#101820}
+h1{font-size:clamp(13px,1.4vw,20px);margin:0 auto 0 0;letter-spacing:-.02em}
+time{font:600 clamp(14px,1.5vw,21px) ui-monospace,monospace;color:#86e4ed}
+footer{font-size:12px;color:#c7d4df}
+#count{margin-left:auto}
+button,select,a{color:inherit;font:inherit;cursor:pointer}
+button,select{background:#1c2a37;border:1px solid #354757;border-radius:5px;padding:5px 9px}
+button:hover,select:hover{background:#263c50}
+:focus-visible{outline:3px solid #79ddff;outline-offset:-3px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:4px;padding:4px}
+.tile{position:relative;min-width:0;min-height:0;padding:0;overflow:hidden;border:0;background:#10161c}
+.tile:hover{outline:2px solid #77dbea;outline-offset:-2px}
+.frame,img{display:block;width:100%;height:100%;object-fit:contain}
+.frame{position:relative;background:#0c1219}
+.caption,.notice{position:absolute;left:0;bottom:0;padding:4px 7px;background:#03080de0;font-size:clamp(11px,1vw,16px);font-weight:600;text-align:left;max-width:100%;border-radius:0 5px 0 0}
+.notice{top:0;bottom:auto;font-size:12px;color:var(--state);border-radius:0 0 5px 0}
+[data-state="ok"] .notice{display:none}
+[data-state="ok"],.green{--state:#53dfa0}
+[data-state="wait"],.amber{--state:#ffca60}
+[data-state="error"],.red{--state:#ff7979}
+.caption:before,footer span:before{content:"";display:inline-block;background:var(--state);width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+main.alt{display:grid;overflow:auto;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:none;grid-auto-rows:min(72vh,65vw)}
+main.alt[data-layout="standard"]{grid-auto-rows:min(48vh,35vw)}
+dialog{padding:0;border:0;max-width:none;max-height:none;width:100%;height:100%;background:#03070b;color:white}
+dialog .caption{font-size:18px;padding:10px}
+dialog .notice{top:60px}
+form{position:absolute;top:10px;left:10px;right:10px;justify-content:space-between}
+form>*{background:#07111bea;border:1px solid #647786;border-radius:6px;padding:10px 16px;font-weight:600}
+@media(max-aspect-ratio:4/5){main:not(.alt){grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr))}}
+@media(max-width:760px){header,footer{gap:5px;padding:4px;flex-wrap:wrap;font-size:11px}header h1{width:100%}time{margin-left:auto}main{gap:2px;padding:2px}.caption,.notice{font-size:10px;padding:2px 4px}footer{font-size:10px}button,select{padding:4px}}
+@media(max-height:450px){header h1,footer span{display:none}header{flex-wrap:nowrap}time{margin-left:auto}footer{padding:1px 5px}.caption,.notice{font-size:9px;padding:1px 3px}}
+</style></head>
+<body>
+<header><h1>M1 &amp; Berowra Waters</h1>
+<select id="layout" aria-label="Layout"><option value="wall">Wallboard</option><option value="standard">Standard</option><option value="large">Large</option></select>
+<button id="refresh">Refresh now</button><label><input type="checkbox" id="auto" checked> Auto 15s</label>
+<span>Sydney</span><time id="clock"></time></header>
+<main id="grid"></main>
+<footer><span class="green">Loaded</span><span class="amber">Waiting / retrying</span><span class="red">Unavailable</span><div id="count"></div></footer>
+<dialog id="viewer" aria-label="Enlarged camera"><form method="dialog"><button autofocus>← Back</button><a id="source" target="_blank" rel="noopener noreferrer">Open image</a></form></dialog>
+<script>
+const cams = [
       { name: "Wahroonga", url: "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/m1_pacific_motorway_wahroonga.jpeg" },
       { name: "David Edgeworth", url: "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/m1_motorway_wahroonga.jpeg" },
       { name: "North Wahroonga", url: "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/m1_motorway_north_wahroonga.jpeg" },
@@ -269,190 +63,102 @@
       { name: "Berowra Waters East", url: "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/berowra_waters_ferry.jpeg" },
       { name: "Berowra Waters East Queue", url: "https://webcams.transport.nsw.gov.au/livetraffic-webcams/cameras/berowra_waters_ferry_queue.jpeg" }
     ];
-
-    const grid = document.getElementById("camGrid");
-    const lastRefreshEl = document.getElementById("lastRefresh");
-    const nextRefreshEl = document.getElementById("nextRefresh");
-    const refreshEveryEl = document.getElementById("refreshEvery");
-    const autoRefreshEl = document.getElementById("autoRefresh");
-    const layoutSelectEl = document.getElementById("layoutSelect");
-
-    refreshEveryEl.textContent = Math.round(refreshMs / 1000) + "s";
-
-    function fmtTime(d){
-      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const $=id=>document.getElementById(id);
+const grid=$('grid'), viewer=$('viewer'), auto=$('auto');
+const format=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Sydney',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const refreshMs=15000;
+let active=null, next=0;
+function enlarge(c){
+  active=c;
+  viewer.setAttribute('aria-label',c.name);
+  $('source').href=c.url;
+  viewer.prepend(c.frame);
+  viewer.showModal();
+}
+viewer.onclose=()=>{
+  active.tile.append(active.frame);
+  active.tile.focus({preventScroll:true});
+  active=null;
+};
+function element(tag,cls,parent){
+  const el=document.createElement(tag);
+  el.className=cls;
+  parent.append(el);
+  return el;
+}
+const feeds=cams.map(cam=>{
+  const tile=element('button','tile',grid);
+  const frame=element('span','frame',tile);
+  const caption=element('span','caption',frame);
+  caption.textContent=cam.name;
+  const notice=element('span','notice',frame);
+  const c={...cam,tile,frame,notice,failures:0};
+  tile.onclick=()=>enlarge(c);
+  statusFor(c,'wait','Loading…');
+  return c;
+});
+function statusFor(c,state,message){
+  c.frame.dataset.state=state;
+  c.notice.textContent=message;
+  c.frame.title=message;
+  c.tile.setAttribute('aria-label','Enlarge '+c.name+'. '+message);
+}
+function requestImage(c){
+  if(c.pending)return;
+  const pic=new Image();
+  pic.alt=c.name;
+  c.pending=pic;
+  const timeout=setTimeout(()=>finish(false),12000);
+  function finish(ok){
+    if(c.pending!==pic)return;
+    clearTimeout(timeout);
+    pic.onload=pic.onerror=null;
+    c.pending=null;
+    if(ok){
+      if(c.photo)c.photo.remove();
+      c.frame.prepend(pic);
+      c.photo=pic;
+      c.last=format.format(new Date());
+      c.failures=0;
+      statusFor(c,'ok','Downloaded '+c.last+' Sydney time');
+    }else{
+      c.failures++;
+      statusFor(c,c.photo&&c.failures<2?'wait':'error',
+        c.photo?'Last download '+c.last+' · update failed':'Feed unavailable');
     }
-
-    function cacheBusted(url){
-      const sep = url.includes("?") ? "&" : "?";
-      return url + sep + "t=" + Date.now();
-    }
-
-    function makeCard(cam){
-      const card = document.createElement("section");
-      card.className = "card";
-
-      const header = document.createElement("div");
-      header.className = "card-header";
-
-      const title = document.createElement("div");
-      title.className = "card-title";
-      title.textContent = cam.name;
-
-      const link = document.createElement("a");
-      link.href = cam.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "Open image";
-
-      header.appendChild(title);
-      header.appendChild(link);
-
-      const wrap = document.createElement("div");
-      wrap.className = "img-wrap";
-
-      const img = document.createElement("img");
-      img.alt = cam.name;
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.dataset.baseurl = cam.url;
-
-      const status = document.createElement("div");
-      status.className = "status";
-      status.textContent = "Loading…";
-
-      const status2 = document.createElement("div");
-      status2.className = "status right";
-      status2.textContent = "";
-
-      img.addEventListener("load", () => {
-        status.textContent = "Updated " + fmtTime(new Date());
-        status2.textContent = "OK";
-      });
-
-      img.addEventListener("error", () => {
-        status.textContent = "Failed to load";
-        status2.textContent = "Error";
-        wrap.innerHTML = '<div class="error">Image did not load. The source may be unavailable or blocked by your network.</div>';
-        wrap.appendChild(status);
-        wrap.appendChild(status2);
-      });
-
-      wrap.appendChild(img);
-      wrap.appendChild(status);
-      wrap.appendChild(status2);
-
-      card.appendChild(header);
-      card.appendChild(wrap);
-
-      img.src = cacheBusted(cam.url);
-      return card;
-    }
-
-    function render(){
-      grid.innerHTML = "";
-      cams.forEach(cam => grid.appendChild(makeCard(cam)));
-      updateLastRefresh();
-    }
-
-    function refreshAll(){
-      document.querySelectorAll('img[data-baseurl]').forEach(img => {
-        img.src = cacheBusted(img.dataset.baseurl);
-      });
-      updateLastRefresh();
-    }
-
-    function updateLastRefresh(){
-      const now = new Date();
-      lastRefreshEl.textContent = "Last refresh: " + fmtTime(now);
-      scheduleNextRefresh(now);
-    }
-
-    let timer = null;
-    let nextAt = null;
-    let tickTimer = null;
-
-    function scheduleNextRefresh(fromDate = new Date()){
-      nextAt = new Date(fromDate.getTime() + refreshMs);
-      nextRefreshEl.textContent = "Next refresh: " + fmtTime(nextAt);
-    }
-
-    function clearTimers(){
-      if (timer) clearInterval(timer);
-      if (tickTimer) clearInterval(tickTimer);
-      timer = null;
-      tickTimer = null;
-    }
-
-    function startTimers(){
-      clearTimers();
-      scheduleNextRefresh(new Date());
-      timer = setInterval(() => {
-        if (!document.hidden){
-          refreshAll();
-        } else {
-          scheduleNextRefresh(new Date());
-        }
-      }, refreshMs);
-
-      tickTimer = setInterval(() => {
-        if (!nextAt){
-          nextRefreshEl.textContent = "Next refresh: --";
-          return;
-        }
-        const remaining = Math.max(0, nextAt.getTime() - Date.now());
-        const s = Math.ceil(remaining / 1000);
-        nextRefreshEl.textContent = "Next refresh: " + fmtTime(nextAt) + " (" + s + "s)";
-      }, 1000);
-    }
-
-    function setLayout(layout){
-      document.body.setAttribute("data-layout", layout);
-      layoutSelectEl.value = layout;
-      try{ localStorage.setItem("cams_layout_4col", layout); } catch(e){}
-    }
-
-    function loadLayout(){
-      try{
-        const saved = localStorage.getItem("cams_layout_4col");
-        if (saved === "large" || saved === "standard" || saved === "dense") return saved;
-      } catch(e){}
-      return "dense";
-    }
-
-    function setAutoRefresh(enabled){
-      autoRefreshEl.checked = enabled;
-      try{ localStorage.setItem("cams_autorefresh", enabled ? "1" : "0"); } catch(e){}
-      if (enabled) startTimers();
-      else clearTimers();
-      nextRefreshEl.textContent = enabled ? nextRefreshEl.textContent : "Next refresh: paused";
-    }
-
-    function loadAutoRefresh(){
-      try{
-        return localStorage.getItem("cams_autorefresh") !== "0";
-      } catch(e){
-        return true;
-      }
-    }
-
-    document.getElementById("refreshNow").addEventListener("click", () => {
-      refreshAll();
-      if (autoRefreshEl.checked) scheduleNextRefresh(new Date());
-    });
-
-    autoRefreshEl.addEventListener("change", () => setAutoRefresh(autoRefreshEl.checked));
-    layoutSelectEl.addEventListener("change", () => setLayout(layoutSelectEl.value));
-
-    document.addEventListener("visibilitychange", () => {
-      if (autoRefreshEl.checked && !document.hidden){
-        scheduleNextRefresh(new Date());
-      }
-    });
-
-    setLayout(loadLayout());
-    render();
-    setAutoRefresh(loadAutoRefresh());
-  </script>
-</body>
-</html>
+    updateClock();
+  }
+  pic.onload=()=>finish(true);
+  pic.onerror=()=>finish(false);
+  pic.src=c.url+'?t='+Date.now();
+}
+function refresh(){
+  next=Date.now()+refreshMs;
+  feeds.forEach(requestImage);
+  updateClock();
+}
+function updateClock(){
+  $('clock').textContent=format.format(new Date());
+  const loaded=feeds.filter(c=>c.frame.dataset.state==='ok').length;
+  $('count').textContent=loaded+'/'+feeds.length+' loaded · '+(auto.checked?'Next '+Math.max(0,Math.ceil((next-Date.now())/1000))+'s':'Paused');
+}
+$('layout').onchange=e=>{
+  const mode=e.target.value;
+  grid.className=mode==='wall'?'':'alt';
+  grid.dataset.layout=mode;
+  grid.style.setProperty('--cols',mode==='standard'?2:1);
+  grid.scrollTop=0;
+};
+$('refresh').onclick=refresh;
+auto.onchange=()=>auto.checked?refresh():updateClock();
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&auto.checked&&Date.now()>=next)refresh();
+});
+$('layout').value='wall';
+auto.checked=true;
+refresh();
+setInterval(()=>{
+  if(auto.checked&&Date.now()>=next)refresh();
+  else updateClock();
+},1000);
+</script></body></html>
